@@ -95,7 +95,7 @@ export default function Scoreboard() {
       </div>
 
       {/* Score panels */}
-      <div className="flex flex-1 flex-col gap-4 px-4 sm:flex-row sm:items-stretch">
+      <div className="flex flex-1 flex-row items-stretch gap-2 px-3 sm:gap-4 sm:px-4">
         <TeamPanel
           name={teamNames.nos}
           accent="nos"
@@ -195,7 +195,7 @@ function EditableName({ value, onChange, accent }) {
           if (e.key === "Escape") cancel();
         }}
         maxLength={20}
-        className={`w-full max-w-[160px] border-b-2 bg-transparent text-center font-display text-xl font-bold outline-none ${colorClass}`}
+        className={`w-full max-w-full border-b-2 bg-transparent text-center font-display text-base font-bold outline-none sm:text-xl ${colorClass}`}
         style={{ borderColor: "currentColor" }}
         aria-label="Editar nome do time"
       />
@@ -206,7 +206,7 @@ function EditableName({ value, onChange, accent }) {
     <button
       type="button"
       onClick={() => setEditing(true)}
-      className={`font-display text-xl font-bold ${colorClass} underline decoration-dotted decoration-cream/30 underline-offset-4`}
+      className={`font-display text-base font-bold sm:text-xl ${colorClass} underline decoration-dotted decoration-cream/30 underline-offset-4`}
       title="Toque para editar o nome"
     >
       {value}
@@ -235,36 +235,38 @@ function TeamPanel({
 
   return (
     <div
-      className={`flex flex-1 flex-col items-center rounded-3xl border-2 ${borderColor} bg-felt-light/80 p-5 shadow-lg ${glowColor}`}
+      className={`flex min-w-0 flex-1 flex-col items-center rounded-2xl border-2 ${borderColor} bg-felt-light/80 p-3 shadow-lg sm:rounded-3xl sm:p-5 ${glowColor}`}
     >
       <EditableName value={name} onChange={onNameChange} accent={accent} />
 
-      <div className="my-4 flex flex-1 items-center justify-center sm:my-6">
-        <span className="font-display text-8xl font-black tabular-nums text-cream sm:text-9xl">
+      <div className="my-3 flex flex-1 items-center justify-center sm:my-6">
+        <span className="font-display text-6xl font-black tabular-nums text-cream sm:text-8xl">
           {score}
         </span>
       </div>
 
-      <div className="flex w-full gap-2">
+      <div className="flex w-full flex-col gap-1.5 sm:gap-2">
         {TRUCO_VALUES.map(({ label, points }) => (
           <button
             key={label}
             onClick={() => onAddPoints(points)}
             disabled={score >= MAX_SCORE}
-            className={`flex flex-1 flex-col items-center justify-center rounded-xl border py-2.5 transition-all active:scale-95 disabled:opacity-30 disabled:active:scale-100 ${trucoBtnColor}`}
+            className={`flex w-full items-center justify-between rounded-lg border px-2.5 py-2 transition-all active:scale-95 disabled:opacity-30 disabled:active:scale-100 sm:rounded-xl sm:px-3 sm:py-2.5 ${trucoBtnColor}`}
             aria-label={`${label} — ${points} pontos para ${name}`}
           >
-            <span className="text-xs font-semibold uppercase tracking-wide">{label}</span>
-            <span className="text-lg font-bold">+{points}</span>
+            <span className="text-[11px] font-semibold uppercase tracking-wide sm:text-xs">
+              {label}
+            </span>
+            <span className="text-base font-bold sm:text-lg">+{points}</span>
           </button>
         ))}
       </div>
 
-      <div className="mt-3 flex w-full gap-3">
+      <div className="mt-2 flex w-full gap-2 sm:mt-3 sm:gap-3">
         <button
           onClick={onDecrement}
           disabled={score <= START_SCORE}
-          className="flex h-14 flex-1 items-center justify-center rounded-2xl bg-black/30 text-3xl font-bold text-cream transition-all hover:bg-black/50 active:scale-95 disabled:opacity-30 disabled:active:scale-100"
+          className="flex h-12 flex-1 items-center justify-center rounded-xl bg-black/30 text-2xl font-bold text-cream transition-all hover:bg-black/50 active:scale-95 disabled:opacity-30 disabled:active:scale-100 sm:h-14 sm:rounded-2xl sm:text-3xl"
           aria-label={`Diminuir pontos de ${name}`}
         >
           −
@@ -272,7 +274,7 @@ function TeamPanel({
         <button
           onClick={onIncrement}
           disabled={score >= MAX_SCORE}
-          className={`flex h-14 flex-1 items-center justify-center rounded-2xl text-3xl font-bold text-white transition-all active:scale-95 disabled:opacity-30 disabled:active:scale-100 ${btnColor}`}
+          className={`flex h-12 flex-1 items-center justify-center rounded-xl text-2xl font-bold text-white transition-all active:scale-95 disabled:opacity-30 disabled:active:scale-100 sm:h-14 sm:rounded-2xl sm:text-3xl ${btnColor}`}
           aria-label={`Aumentar 1 ponto para ${name}`}
         >
           +
